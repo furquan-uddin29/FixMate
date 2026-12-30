@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import JobCard from '@/components/technician/JobCard';
 import StatusBadge from '@/components/common/StatusBadge';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function TechnicianOverviewPage() {
   const { user } = useAuth();
@@ -46,7 +47,7 @@ export default function TechnicianOverviewPage() {
   const pendingRequests = jobs.filter(j => j.status === 'booking_confirmed' && !j.assigned_technician_id).length;
   const activeJobs = jobs.filter(j => ['technician_assigned', 'on_the_way', 'arrived', 'in_progress'].includes(j.status));
   const completedJobs = jobs.filter(j => j.status === 'completed').length;
-  const totalEarnings = 142 * 85.50; // Aggregate demo technician payout
+  const totalEarnings = 142 * 10260; // Aggregate demo technician payout (BDT)
   const averageRating = 4.95;
 
   return (
@@ -81,7 +82,7 @@ export default function TechnicianOverviewPage() {
       </div>
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-6 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 2xl:grid-cols-6 gap-4">
         <div className="bg-white p-5 rounded-3xl border border-navy-100 shadow-sm space-y-1">
           <span className="text-[11px] font-bold text-navy-400 uppercase block">Total Jobs</span>
           <p className="text-2xl font-black text-navy-900">{totalJobs}</p>
@@ -106,9 +107,9 @@ export default function TechnicianOverviewPage() {
           <span className="text-[10px] text-navy-400">Verified</span>
         </div>
 
-        <div className="bg-white p-5 rounded-3xl border border-navy-100 shadow-sm space-y-1">
+        <div className="bg-white p-5 rounded-3xl border border-navy-100 shadow-sm space-y-1 min-w-0">
           <span className="text-[11px] font-bold text-navy-400 uppercase block">Earnings</span>
-          <p className="text-2xl font-black text-navy-900">${totalEarnings.toLocaleString()}</p>
+          <p className="text-xl 2xl:text-lg font-black text-navy-900 whitespace-nowrap">{formatBDT(totalEarnings)}</p>
           <span className="text-[10px] text-emerald-600 font-bold">+12% this mo</span>
         </div>
 

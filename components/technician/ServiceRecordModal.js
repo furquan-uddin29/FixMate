@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import Modal from '../common/Modal';
-import { Award, Plus, Trash2, Wrench, ShieldCheck, DollarSign } from 'lucide-react';
+import { Award, Plus, Trash2, Wrench, ShieldCheck } from 'lucide-react';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function ServiceRecordModal({ isOpen, onClose, booking, onCompleted }) {
   const [repairDescription, setRepairDescription] = useState('');
-  const [laborCharges, setLaborCharges] = useState(65);
+  const [laborCharges, setLaborCharges] = useState(7800);
   const [additionalCharges, setAdditionalCharges] = useState(0);
   const [warrantyMonths, setWarrantyMonths] = useState(6);
   const [parts, setParts] = useState([
@@ -30,7 +31,7 @@ export default function ServiceRecordModal({ isOpen, onClose, booking, onComplet
   };
 
   const totalPartsCost = parts.reduce((acc, p) => acc + (Number(p.cost) || 0), 0);
-  const calculatedFinalCost = (booking?.estimated_cost || 50) + Number(additionalCharges) + totalPartsCost;
+  const calculatedFinalCost = (booking?.estimated_cost || 6000) + Number(additionalCharges) + totalPartsCost;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -133,11 +134,11 @@ export default function ServiceRecordModal({ isOpen, onClose, booking, onComplet
                   className="flex-1 px-3 py-2 rounded-xl border border-navy-200 text-xs text-navy-900"
                 />
                 <div className="w-28 relative">
-                  <span className="absolute left-3 top-2 text-navy-400 text-xs">$</span>
+                  <span className="absolute left-3 top-2 text-navy-400 text-xs">৳</span>
                   <input
                     type="number"
-                    step="0.01"
-                    placeholder="0.00"
+                    step="1"
+                    placeholder="0"
                     value={part.cost}
                     onChange={(e) => handlePartChange(idx, 'cost', e.target.value)}
                     className="w-full pl-6 pr-3 py-2 rounded-xl border border-navy-200 text-xs text-navy-900"
@@ -161,11 +162,11 @@ export default function ServiceRecordModal({ isOpen, onClose, booking, onComplet
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
           <div>
             <label className="block text-xs font-bold text-navy-700 uppercase tracking-wider mb-1">
-              Labor Charge ($)
+              Labor Charge (৳)
             </label>
             <input
               type="number"
-              step="0.01"
+              step="1"
               value={laborCharges}
               onChange={(e) => setLaborCharges(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-navy-200 text-sm font-semibold"
@@ -174,11 +175,11 @@ export default function ServiceRecordModal({ isOpen, onClose, booking, onComplet
 
           <div>
             <label className="block text-xs font-bold text-navy-700 uppercase tracking-wider mb-1">
-              Additional Surcharge ($)
+              Additional Surcharge (৳)
             </label>
             <input
               type="number"
-              step="0.01"
+              step="1"
               value={additionalCharges}
               onChange={(e) => setAdditionalCharges(e.target.value)}
               className="w-full px-3 py-2 rounded-xl border border-navy-200 text-sm font-semibold"
@@ -209,7 +210,7 @@ export default function ServiceRecordModal({ isOpen, onClose, booking, onComplet
             <span className="font-bold text-navy-900">Total Billed to Customer</span>
           </div>
           <span className="text-xl font-black text-emerald-600">
-            ${calculatedFinalCost.toFixed(2)}
+            {formatBDT(calculatedFinalCost)}
           </span>
         </div>
 

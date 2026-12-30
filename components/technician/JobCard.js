@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import StatusBadge from '../common/StatusBadge';
 import ServiceRecordModal from './ServiceRecordModal';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function JobCard({ booking, onStatusUpdated }) {
   const [showCompletionModal, setShowCompletionModal] = useState(false);
@@ -71,7 +72,7 @@ export default function JobCard({ booking, onStatusUpdated }) {
           <div className="text-right">
             <span className="text-xs text-navy-400 block">Estimated Payout</span>
             <span className="text-lg font-black text-emerald-600">
-              ${(booking.final_cost || booking.estimated_cost || 50).toFixed(2)}
+              {formatBDT(booking.final_cost || booking.estimated_cost || 6000)}
             </span>
           </div>
         </div>

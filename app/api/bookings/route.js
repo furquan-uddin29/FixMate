@@ -58,11 +58,11 @@ export async function POST(request) {
       );
     }
 
-    // Look up service for base price & labor
+    // Look up service for base price & labor (BDT)
     const service = store.getServiceById(service_id);
-    const basePrice = service ? service.base_price : 50.00;
-    const laborCharge = service ? service.labor_charge : 30.00;
-    const emergencyFee = body.is_emergency ? (service ? service.emergency_fee : 25.00) : 0.00;
+    const basePrice = service ? service.base_price : 6000;
+    const laborCharge = service ? service.labor_charge : 3600;
+    const emergencyFee = body.is_emergency ? (service ? service.emergency_fee : 3000) : 0;
     const estimatedCost = Number(basePrice) + Number(laborCharge) + Number(emergencyFee);
 
     const bookingPayload = {

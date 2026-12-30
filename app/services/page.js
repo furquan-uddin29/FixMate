@@ -4,27 +4,23 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/common/Navbar';
 import Footer from '@/components/common/Footer';
+import { ServiceCardSkeletonGrid } from '@/components/common/ServiceCardSkeleton';
+import { formatBDT } from '@/lib/utils/currency';
 import {
   Search,
-  Filter,
   Wrench,
   Clock,
-  ShieldCheck,
   ArrowRight,
-  Droplet,
-  Zap,
-  Wind,
-  Cpu,
-  Paintbrush,
-  Sparkles,
-  Hammer,
+  AlertCircle,
 } from 'lucide-react';
 
 export default function ServicesPage() {
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [retryToken, setRetryToken] = useState(0);
 
   const categories = [
     'All',
@@ -39,23 +35,33 @@ export default function ServicesPage() {
   ];
 
   useEffect(() => {
+    const controller = new AbortController();
     async function loadServices() {
       setLoading(true);
+      setError('');
       try {
         const url = `/api/services?category=${encodeURIComponent(selectedCategory)}&search=${encodeURIComponent(searchQuery)}`;
-        const res = await fetch(url);
+        const res = await fetch(url, { signal: controller.signal });
         const data = await res.json();
-        if (data.services) {
-          setServices(data.services);
+        if (!res.ok) {
+          throw new Error(data.error || 'Failed to load services');
         }
+        setServices(data.services || []);
       } catch (err) {
-        console.error('Failed to load services:', err);
+        if (err.name !== 'AbortError') {
+          console.error('Failed to load services:', err);
+          setError(err.message || 'Unable to load services right now.');
+          setServices([]);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
       }
     }
     loadServices();
-  }, [selectedCategory, searchQuery]);
+    return () => controller.abort();
+  }, [selectedCategory, searchQuery, retryToken]);
 
   return (
     <div className="min-h-screen flex flex-col bg-navy-50/40">
@@ -120,8 +126,19 @@ export default function ServicesPage() {
 
           {/* Services Grid */}
           {loading ? (
-            <div className="py-20 text-center text-sm text-navy-500">
-              Loading service catalog...
+            <ServiceCardSkeletonGrid count={6} />
+          ) : error ? (
+            <div className="py-16 text-center bg-white rounded-3xl border border-rose-200 p-8 space-y-3">
+              <AlertCircle className="w-12 h-12 text-rose-500 mx-auto" />
+              <h3 className="font-bold text-navy-900 text-base">Could not load services</h3>
+              <p className="text-xs text-navy-500 max-w-md mx-auto">{error}</p>
+              <button
+                type="button"
+                onClick={() => setRetryToken((prev) => prev + 1)}
+                className="px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-xs font-bold rounded-xl transition"
+              >
+                Try Again
+              </button>
             </div>
           ) : services.length === 0 ? (
             <div className="py-20 text-center bg-white rounded-3xl border border-navy-100 p-8">
@@ -168,11 +185,11 @@ export default function ServicesPage() {
                       <div className="pt-3 border-t border-navy-100 text-xs space-y-1 text-navy-500">
                         <div className="flex justify-between">
                           <span>Inspection & Base Call:</span>
-                          <span className="font-bold text-navy-900">${svc.base_price}</span>
+                          <span className="font-bold text-navy-900">{formatBDT(svc.base_price)}</span>
                         </div>
                         <div className="flex justify-between">
                           <span>Standard Labor:</span>
-                          <span className="font-bold text-navy-900">${svc.labor_charge || 30}</span>
+                          <span className="font-bold text-navy-900">{formatBDT(svc.labor_charge || 3600)}</span>
                         </div>
                       </div>
                     </div>

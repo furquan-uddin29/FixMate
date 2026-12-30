@@ -11,6 +11,7 @@ import {
   MapPin,
   Download,
 } from 'lucide-react';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function ReceiptView({ receipt, booking }) {
   if (!receipt && !booking) {
@@ -30,13 +31,13 @@ export default function ReceiptView({ receipt, booking }) {
     customer_phone: booking.customer_phone,
     technician_name: booking.technician_name || 'Assigned Specialist',
     service_name: booking.service_name,
-    base_price: 49.00,
-    labor_charge: booking.service_record?.labor_charges || 65.00,
-    parts_cost: (booking.service_record?.parts_used || []).reduce((acc, p) => acc + (p.cost || 0), 0) || 31.00,
-    additional_charges: booking.service_record?.additional_charges || 0.00,
-    emergency_fee: booking.is_emergency ? 25.00 : 0.00,
-    discount: 0.00,
-    total_amount: booking.final_cost || booking.estimated_cost || 135.00,
+    base_price: 5880,
+    labor_charge: booking.service_record?.labor_charges || 7800,
+    parts_cost: (booking.service_record?.parts_used || []).reduce((acc, p) => acc + (p.cost || 0), 0) || 3720,
+    additional_charges: booking.service_record?.additional_charges || 0,
+    emergency_fee: booking.is_emergency ? 3000 : 0,
+    discount: 0,
+    total_amount: booking.final_cost || booking.estimated_cost || 16200,
     payment_status: 'PAID',
     payment_method: booking.payment_method || 'Credit Card / Visa',
     payment_date: booking.service_record?.completion_date || booking.updated_at || new Date().toISOString(),
@@ -123,7 +124,7 @@ export default function ReceiptView({ receipt, booking }) {
                   <span className="block text-[11px] text-navy-400">Diagnostic inspection & base service call</span>
                 </td>
                 <td className="py-3 text-center text-navy-500">Base Service</td>
-                <td className="py-3 text-right font-bold text-navy-900">${Number(rcp.base_price).toFixed(2)}</td>
+                <td className="py-3 text-right font-bold text-navy-900">{formatBDT(rcp.base_price)}</td>
               </tr>
               <tr>
                 <td className="py-3 font-medium text-navy-900">
@@ -131,7 +132,7 @@ export default function ReceiptView({ receipt, booking }) {
                   <span className="block text-[11px] text-navy-400">Specialist time, tooling, and workmanship</span>
                 </td>
                 <td className="py-3 text-center text-navy-500">Labor</td>
-                <td className="py-3 text-right font-bold text-navy-900">${Number(rcp.labor_charge).toFixed(2)}</td>
+                <td className="py-3 text-right font-bold text-navy-900">{formatBDT(rcp.labor_charge)}</td>
               </tr>
               {Number(rcp.parts_cost) > 0 && (
                 <tr>
@@ -140,7 +141,7 @@ export default function ReceiptView({ receipt, booking }) {
                     <span className="block text-[11px] text-navy-400">Quarter-turn valve, P-trap coupling kit</span>
                   </td>
                   <td className="py-3 text-center text-navy-500">Parts</td>
-                  <td className="py-3 text-right font-bold text-navy-900">${Number(rcp.parts_cost).toFixed(2)}</td>
+                  <td className="py-3 text-right font-bold text-navy-900">{formatBDT(rcp.parts_cost)}</td>
                 </tr>
               )}
               {Number(rcp.emergency_fee) > 0 && (
@@ -149,7 +150,7 @@ export default function ReceiptView({ receipt, booking }) {
                     Emergency Priority Dispatch Surcharge
                   </td>
                   <td className="py-3 text-center text-amber-700">Express</td>
-                  <td className="py-3 text-right font-bold text-amber-800">${Number(rcp.emergency_fee).toFixed(2)}</td>
+                  <td className="py-3 text-right font-bold text-amber-800">{formatBDT(rcp.emergency_fee)}</td>
                 </tr>
               )}
             </tbody>
@@ -161,15 +162,15 @@ export default function ReceiptView({ receipt, booking }) {
           <div className="w-64 space-y-2 text-xs">
             <div className="flex justify-between text-navy-600">
               <span>Subtotal:</span>
-              <span className="font-semibold">${Number(rcp.total_amount).toFixed(2)}</span>
+              <span className="font-semibold">{formatBDT(rcp.total_amount)}</span>
             </div>
             <div className="flex justify-between text-navy-600">
               <span>Taxes (Included):</span>
-              <span className="font-semibold">$0.00</span>
+              <span className="font-semibold">{formatBDT(0)}</span>
             </div>
             <div className="pt-2 border-t border-navy-200 flex justify-between text-base font-black text-navy-900">
               <span>Total Paid:</span>
-              <span className="text-primary-600">${Number(rcp.total_amount).toFixed(2)}</span>
+              <span className="text-primary-600">{formatBDT(rcp.total_amount)}</span>
             </div>
             <p className="text-[10px] text-navy-400 text-right">Paid via {rcp.payment_method}</p>
           </div>

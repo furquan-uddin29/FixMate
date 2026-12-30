@@ -10,7 +10,7 @@ import {
   Clock,
   Calendar,
   AlertCircle,
-  DollarSign,
+  Banknote,
   TrendingUp,
   Send,
   ArrowRight,
@@ -18,6 +18,7 @@ import {
   Award,
 } from 'lucide-react';
 import StatusBadge from '@/components/common/StatusBadge';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function AdminOverviewPage() {
   const [stats, setStats] = useState(null);
@@ -58,7 +59,7 @@ export default function AdminOverviewPage() {
     activeJobs: 3,
     completedJobs: 1,
     pendingComplaints: 1,
-    totalRevenue: 13540.00,
+    totalRevenue: 1521000,
   };
 
   const unassignedCount = bookings.filter(b => ['booking_requested', 'booking_confirmed'].includes(b.status) && !b.assigned_technician_id).length;
@@ -99,9 +100,9 @@ export default function AdminOverviewPage() {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
         <StatsCard
           title="Total Revenue"
-          value={`$${st.totalRevenue.toLocaleString()}`}
+          value={formatBDT(st.totalRevenue)}
           subtitle="All completed repair services"
-          icon={DollarSign}
+          icon={Banknote}
           color="emerald"
         />
         <StatsCard
@@ -195,7 +196,7 @@ export default function AdminOverviewPage() {
           <div className="flex items-center justify-between pb-3 border-b border-navy-100">
             <div>
               <h3 className="font-bold text-navy-900 text-base">Monthly Platform Revenue</h3>
-              <p className="text-xs text-navy-400">Net revenue breakdown (USD)</p>
+              <p className="text-xs text-navy-400">Net revenue breakdown (BDT)</p>
             </div>
             <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
               +18.4% YoY
@@ -204,15 +205,15 @@ export default function AdminOverviewPage() {
 
           <div className="space-y-3 pt-2 text-xs">
             {[
-              { month: 'November 2024 (Current)', amount: 4890, height: '85%' },
-              { month: 'October 2024', amount: 4120, height: '72%' },
-              { month: 'September 2024', amount: 3780, height: '65%' },
-              { month: 'August 2024', amount: 3200, height: '55%' },
+              { month: 'November 2024 (Current)', amount: 586800, height: '85%' },
+              { month: 'October 2024', amount: 494400, height: '72%' },
+              { month: 'September 2024', amount: 453600, height: '65%' },
+              { month: 'August 2024', amount: 384000, height: '55%' },
             ].map((m) => (
               <div key={m.month} className="space-y-1">
                 <div className="flex justify-between font-bold text-navy-800">
                   <span>{m.month}</span>
-                  <span className="text-emerald-600 font-black">${m.amount.toLocaleString()}</span>
+                  <span className="text-emerald-600 font-black">{formatBDT(m.amount)}</span>
                 </div>
                 <div className="w-full h-2 rounded-full bg-navy-100 overflow-hidden">
                   <div className="h-full bg-emerald-500 rounded-full" style={{ width: m.height }} />

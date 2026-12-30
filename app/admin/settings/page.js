@@ -6,7 +6,7 @@ import { isSupabaseConfigured } from '@/lib/supabase/client';
 
 export default function AdminSettingsPage() {
   const [platformCommission, setPlatformCommission] = useState(15);
-  const [emergencySurchargeDefault, setEmergencySurchargeDefault] = useState(25);
+  const [emergencySurchargeDefault, setEmergencySurchargeDefault] = useState(3000);
   const [warrantyDefaultMonths, setWarrantyDefaultMonths] = useState(6);
   const [saved, setSaved] = useState(false);
 
@@ -77,7 +77,7 @@ export default function AdminSettingsPage() {
 
           <div>
             <label className="block text-xs font-bold text-navy-700 uppercase mb-1">
-              Emergency Fee Baseline ($)
+              Emergency Fee Baseline (৳)
             </label>
             <input
               type="number"

@@ -20,6 +20,7 @@ import {
 import StatusBadge from '@/components/common/StatusBadge';
 import ReviewModal from '@/components/customer/ReviewModal';
 import ComplaintModal from '@/components/customer/ComplaintModal';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function CustomerBookingsPage() {
   const [bookings, setBookings] = useState([]);
@@ -181,7 +182,7 @@ export default function CustomerBookingsPage() {
                 <div className="text-left sm:text-right">
                   <span className="text-[11px] text-navy-400 block">Total / Estimated Cost</span>
                   <span className="text-base font-black text-navy-900">
-                    ${(b.final_cost || b.estimated_cost || 50).toFixed(2)}
+                    {formatBDT(b.final_cost || b.estimated_cost || 6000)}
                   </span>
                 </div>
               </div>

@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { DollarSign, ShieldCheck, Zap, ArrowRight, Layers } from 'lucide-react';
 import { INITIAL_SERVICES } from '@/lib/data/demoData';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function AdminPricingPage() {
   return (
@@ -39,15 +40,15 @@ export default function AdminPricingPage() {
               <div className="space-y-2 text-xs text-navy-600 pt-2 border-t border-navy-100">
                 <div className="flex justify-between">
                   <span>Inspection Fee:</span>
-                  <span className="font-bold text-navy-900">${svc.base_price.toFixed(2)}</span>
+                  <span className="font-bold text-navy-900">{formatBDT(svc.base_price)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Labor Charge:</span>
-                  <span className="font-bold text-navy-900">${svc.labor_charge?.toFixed(2) || '30.00'}</span>
+                  <span className="font-bold text-navy-900">{formatBDT(svc.labor_charge || 3600)}</span>
                 </div>
                 <div className="flex justify-between text-amber-700">
                   <span>Emergency Surcharge:</span>
-                  <span className="font-bold">+${svc.emergency_fee?.toFixed(2) || '25.00'}</span>
+                  <span className="font-bold">+{formatBDT(svc.emergency_fee || 3000)}</span>
                 </div>
               </div>
             </div>
@@ -55,7 +56,7 @@ export default function AdminPricingPage() {
             <div className="p-3 bg-navy-50 rounded-2xl text-[11px] text-navy-600 flex items-center justify-between font-bold">
               <span>Standard Baseline</span>
               <span className="text-primary-600 font-black text-sm">
-                ${(svc.base_price + (svc.labor_charge || 30)).toFixed(2)}
+                {formatBDT(svc.base_price + (svc.labor_charge || 3600))}
               </span>
             </div>
           </div>

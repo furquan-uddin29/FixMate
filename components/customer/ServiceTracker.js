@@ -25,6 +25,7 @@ import {
   Printer,
 } from 'lucide-react';
 import StatusBadge from '../common/StatusBadge';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function ServiceTracker({ booking, onRefresh, onSimulateNextStep }) {
   if (!booking) {
@@ -267,7 +268,7 @@ export default function ServiceTracker({ booking, onRefresh, onSimulateNextStep 
           </div>
           <div className="pt-2 border-t border-navy-200 flex justify-between font-bold text-navy-900 text-sm">
             <span>Estimated Charges</span>
-            <span className="text-primary-600">${Number(booking.estimated_cost || 50).toFixed(2)}</span>
+            <span className="text-primary-600">{formatBDT(booking.estimated_cost || 6000)}</span>
           </div>
         </div>
       </div>

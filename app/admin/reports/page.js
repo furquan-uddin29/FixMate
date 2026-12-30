@@ -11,6 +11,7 @@ import {
   Wrench,
   ShieldAlert,
 } from 'lucide-react';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function AdminReportsPage() {
   const [reportType, setReportType] = useState('revenue');
@@ -19,11 +20,11 @@ export default function AdminReportsPage() {
 
   const reportData = {
     revenue: [
-      { metric: 'Gross Service Invoiced', value: '$13,540.00' },
-      { metric: 'Platform Commission (15%)', value: '$2,031.00' },
-      { metric: 'Technician Labor Payouts', value: '$9,840.00' },
-      { metric: 'OEM Replacement Parts Reimbursed', value: '$1,669.00' },
-      { metric: 'Emergency Surcharge Revenue', value: '$425.00' },
+      { metric: 'Gross Service Invoiced', value: formatBDT(1624800) },
+      { metric: 'Platform Commission (15%)', value: formatBDT(243720) },
+      { metric: 'Technician Labor Payouts', value: formatBDT(1180800) },
+      { metric: 'OEM Replacement Parts Reimbursed', value: formatBDT(200280) },
+      { metric: 'Emergency Surcharge Revenue', value: formatBDT(51000) },
     ],
     bookings: [
       { metric: 'Total Service Bookings', value: '48 Orders' },

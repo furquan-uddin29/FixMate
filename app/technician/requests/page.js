@@ -15,6 +15,7 @@ import {
   Check,
 } from 'lucide-react';
 import StatusBadge from '@/components/common/StatusBadge';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function TechnicianRequestsPage() {
   const { user } = useAuth();
@@ -137,7 +138,7 @@ export default function TechnicianRequestsPage() {
                   <div className="text-right">
                     <span className="text-[10px] text-navy-400 block">Estimated Payout</span>
                     <span className="text-base font-black text-emerald-600">
-                      ${(req.estimated_cost || 50).toFixed(2)}
+                      {formatBDT(req.estimated_cost || 6000)}
                     </span>
                   </div>
                 </div>

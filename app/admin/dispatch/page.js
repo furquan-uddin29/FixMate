@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import StatusBadge from '@/components/common/StatusBadge';
 import DispatchModal from '@/components/admin/DispatchModal';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function AdminDispatchPage() {
   const [bookings, setBookings] = useState([]);
@@ -158,7 +159,7 @@ export default function AdminDispatchPage() {
                     <span className="font-bold text-navy-400 uppercase text-[10px] block">Schedule & Cost</span>
                     <p className="font-bold text-navy-900">{bk.preferred_date}</p>
                     <p className="text-navy-500">{bk.preferred_time_slot}</p>
-                    <p className="text-emerald-600 font-bold">${Number(bk.estimated_cost || 50).toFixed(2)}</p>
+                    <p className="text-emerald-600 font-bold">{formatBDT(bk.estimated_cost || 6000)}</p>
                   </div>
                 </div>
 

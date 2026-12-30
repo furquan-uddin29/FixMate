@@ -10,7 +10,7 @@ import {
   Wrench,
   Clock,
   History,
-  DollarSign,
+  Banknote,
   Star,
   User,
   LogOut,
@@ -31,7 +31,7 @@ export default function TechnicianLayout({ children }) {
     { label: 'My Active Jobs', href: '/technician/jobs', icon: Wrench },
     { label: 'Duty & Availability', href: '/technician/availability', icon: Clock },
     { label: 'Job History', href: '/technician/history', icon: History },
-    { label: 'Earnings & Payouts', href: '/technician/earnings', icon: DollarSign },
+    { label: 'Earnings & Payouts', href: '/technician/earnings', icon: Banknote },
     { label: 'Client Reviews', href: '/technician/reviews', icon: Star },
     { label: 'Pro Profile', href: '/technician/profile', icon: User },
   ];

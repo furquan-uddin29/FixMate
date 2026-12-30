@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { Layers, Plus, Edit, Check, X, DollarSign, Clock, Wrench } from 'lucide-react';
 import Modal from '@/components/common/Modal';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function AdminServicesPage() {
   const [services, setServices] = useState([]);
@@ -15,9 +16,9 @@ export default function AdminServicesPage() {
     name: '',
     category: 'Plumbing',
     short_description: '',
-    base_price: 50.00,
-    labor_charge: 30.00,
-    emergency_fee: 25.00,
+    base_price: 6000,
+    labor_charge: 3600,
+    emergency_fee: 3000,
     estimated_duration: '1 - 2 hours',
     is_active: true,
   });
@@ -45,8 +46,8 @@ export default function AdminServicesPage() {
       category: svc.category,
       short_description: svc.short_description,
       base_price: svc.base_price,
-      labor_charge: svc.labor_charge || 30.00,
-      emergency_fee: svc.emergency_fee || 25.00,
+      labor_charge: svc.labor_charge || 3600,
+      emergency_fee: svc.emergency_fee || 3000,
       estimated_duration: svc.estimated_duration,
       is_active: svc.is_active,
     });
@@ -59,9 +60,9 @@ export default function AdminServicesPage() {
       name: '',
       category: 'Plumbing',
       short_description: '',
-      base_price: 50.00,
-      labor_charge: 30.00,
-      emergency_fee: 25.00,
+      base_price: 6000,
+      labor_charge: 3600,
+      emergency_fee: 3000,
       estimated_duration: '1 - 2 hours',
       is_active: true,
     });
@@ -160,9 +161,9 @@ export default function AdminServicesPage() {
                   <tr key={svc.id} className="hover:bg-navy-50/50">
                     <td className="py-3.5 px-4 font-bold text-navy-900">{svc.name}</td>
                     <td className="py-3.5 px-4 text-primary-700 font-semibold">{svc.category}</td>
-                    <td className="py-3.5 px-4 font-bold text-navy-900">${Number(svc.base_price).toFixed(2)}</td>
-                    <td className="py-3.5 px-4 font-bold text-navy-700">${Number(svc.labor_charge || 30).toFixed(2)}</td>
-                    <td className="py-3.5 px-4 font-bold text-amber-600">+${Number(svc.emergency_fee || 25).toFixed(2)}</td>
+                    <td className="py-3.5 px-4 font-bold text-navy-900">{formatBDT(svc.base_price)}</td>
+                    <td className="py-3.5 px-4 font-bold text-navy-700">{formatBDT(svc.labor_charge || 3600)}</td>
+                    <td className="py-3.5 px-4 font-bold text-amber-600">+{formatBDT(svc.emergency_fee || 3000)}</td>
                     <td className="py-3.5 px-4 text-navy-500">{svc.estimated_duration}</td>
                     <td className="py-3.5 px-4">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${svc.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`}>
@@ -245,10 +246,10 @@ export default function AdminServicesPage() {
 
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-bold text-navy-700 uppercase mb-1">Base Price ($)</label>
+                <label className="block text-xs font-bold text-navy-700 uppercase mb-1">Base Price (৳)</label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="1"
                   required
                   value={formData.base_price}
                   onChange={(e) => setFormData({ ...formData, base_price: Number(e.target.value) })}
@@ -257,10 +258,10 @@ export default function AdminServicesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-navy-700 uppercase mb-1">Labor Fee ($)</label>
+                <label className="block text-xs font-bold text-navy-700 uppercase mb-1">Labor Fee (৳)</label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="1"
                   required
                   value={formData.labor_charge}
                   onChange={(e) => setFormData({ ...formData, labor_charge: Number(e.target.value) })}
@@ -269,10 +270,10 @@ export default function AdminServicesPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-navy-700 uppercase mb-1">Emergency Fee ($)</label>
+                <label className="block text-xs font-bold text-navy-700 uppercase mb-1">Emergency Fee (৳)</label>
                 <input
                   type="number"
-                  step="0.01"
+                  step="1"
                   required
                   value={formData.emergency_fee}
                   onChange={(e) => setFormData({ ...formData, emergency_fee: Number(e.target.value) })}

@@ -77,9 +77,9 @@ function TrackingContent() {
       note = 'Repair completed and inspected';
       serviceRecord = {
         repair_description: 'Replaced brass coupling valve, re-threaded joint, and verified seal pressure.',
-        parts_used: [{ name: 'Brass Coupling Seal', cost: 24.00 }],
-        labor_charges: 60.00,
-        additional_charges: 0.00,
+        parts_used: [{ name: 'Brass Coupling Seal', cost: 2880 }],
+        labor_charges: 7200,
+        additional_charges: 0,
         warranty_months: 6,
       };
     }

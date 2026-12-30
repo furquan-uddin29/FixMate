@@ -2,20 +2,21 @@
 
 import React from 'react';
 import { DollarSign, TrendingUp, Calendar, CreditCard, Award, ArrowUpRight } from 'lucide-react';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function TechnicianEarningsPage() {
   const earningsStats = {
-    totalLifetime: 12140.00,
-    currentMonth: 2840.00,
-    pendingPayout: 345.00,
+    totalLifetime: 1456800,
+    currentMonth: 340800,
+    pendingPayout: 41400,
     completedJobsThisMonth: 28,
   };
 
   const payoutHistory = [
-    { id: 'tx-901', date: '2024-11-01', amount: 980.00, status: 'Completed', method: 'Direct Bank Transfer' },
-    { id: 'tx-902', date: '2024-10-15', amount: 1120.00, status: 'Completed', method: 'Direct Bank Transfer' },
-    { id: 'tx-903', date: '2024-10-01', amount: 890.00, status: 'Completed', method: 'Direct Bank Transfer' },
-    { id: 'tx-904', date: '2024-09-15', amount: 1250.00, status: 'Completed', method: 'Direct Bank Transfer' },
+    { id: 'tx-901', date: '2024-11-01', amount: 117600, status: 'Completed', method: 'Direct Bank Transfer' },
+    { id: 'tx-902', date: '2024-10-15', amount: 134400, status: 'Completed', method: 'Direct Bank Transfer' },
+    { id: 'tx-903', date: '2024-10-01', amount: 106800, status: 'Completed', method: 'Direct Bank Transfer' },
+    { id: 'tx-904', date: '2024-09-15', amount: 150000, status: 'Completed', method: 'Direct Bank Transfer' },
   ];
 
   return (
@@ -36,7 +37,7 @@ export default function TechnicianEarningsPage() {
               <TrendingUp className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-navy-900">${earningsStats.currentMonth.toFixed(2)}</p>
+          <p className="text-3xl font-black text-navy-900">{formatBDT(earningsStats.currentMonth)}</p>
           <span className="text-xs text-emerald-600 font-bold flex items-center gap-1">
             <ArrowUpRight className="w-4 h-4" />
             <span>+14.8% vs last month</span>
@@ -50,7 +51,7 @@ export default function TechnicianEarningsPage() {
               <Clock className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-amber-600">${earningsStats.pendingPayout.toFixed(2)}</p>
+          <p className="text-3xl font-black text-amber-600">{formatBDT(earningsStats.pendingPayout)}</p>
           <span className="text-xs text-navy-400">Scheduled for Friday deposit</span>
         </div>
 
@@ -61,7 +62,7 @@ export default function TechnicianEarningsPage() {
               <Award className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-navy-900">${earningsStats.totalLifetime.toFixed(2)}</p>
+          <p className="text-3xl font-black text-navy-900">{formatBDT(earningsStats.totalLifetime)}</p>
           <span className="text-xs text-navy-400">142 repairs verified</span>
         </div>
       </div>
@@ -93,7 +94,7 @@ export default function TechnicianEarningsPage() {
                     </span>
                   </td>
                   <td className="py-3 px-4 text-right font-black text-navy-900">
-                    ${tx.amount.toFixed(2)}
+                    {formatBDT(tx.amount)}
                   </td>
                 </tr>
               ))}

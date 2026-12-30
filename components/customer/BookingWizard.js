@@ -3,6 +3,8 @@
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth/AuthContext';
+import { WizardServiceSkeletonGrid } from '@/components/common/ServiceCardSkeleton';
+import { formatBDT } from '@/lib/utils/currency';
 import {
   Wrench,
   CheckCircle2,
@@ -25,6 +27,7 @@ export default function BookingWizard({ initialServiceId = null }) {
   const [step, setStep] = useState(1);
   const [services, setServices] = useState([]);
   const [loadingServices, setLoadingServices] = useState(true);
+  const [servicesError, setServicesError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -52,25 +55,36 @@ export default function BookingWizard({ initialServiceId = null }) {
 
   // Fetch available services
   useEffect(() => {
+    const controller = new AbortController();
     async function loadServices() {
+      setLoadingServices(true);
+      setServicesError('');
       try {
-        const res = await fetch('/api/services');
+        const res = await fetch('/api/services', { signal: controller.signal });
         const data = await res.json();
-        if (data.services) {
-          setServices(data.services);
-          if (initialServiceId) {
-            setFormData(prev => ({ ...prev, service_id: initialServiceId }));
-          } else if (data.services.length > 0) {
-            setFormData(prev => ({ ...prev, service_id: data.services[0].id }));
-          }
+        if (!res.ok) {
+          throw new Error(data.error || 'Failed to load services');
+        }
+        const list = data.services || [];
+        setServices(list);
+        if (initialServiceId) {
+          setFormData(prev => ({ ...prev, service_id: initialServiceId }));
+        } else if (list.length > 0) {
+          setFormData(prev => ({ ...prev, service_id: list[0].id }));
         }
       } catch (err) {
-        console.error('Error fetching services:', err);
+        if (err.name !== 'AbortError') {
+          console.error('Error fetching services:', err);
+          setServicesError(err.message || 'Unable to load services.');
+        }
       } finally {
-        setLoadingServices(false);
+        if (!controller.signal.aborted) {
+          setLoadingServices(false);
+        }
       }
     }
     loadServices();
+    return () => controller.abort();
   }, [initialServiceId]);
 
   // Sync user info if available
@@ -97,10 +111,10 @@ export default function BookingWizard({ initialServiceId = null }) {
     '06:00 PM - 08:00 PM',
   ];
 
-  // Pricing calculations
-  const basePrice = selectedService ? Number(selectedService.base_price) : 50;
-  const laborCharge = selectedService ? Number(selectedService.labor_charge || 30) : 30;
-  const emergencyFee = formData.is_emergency ? (Number(selectedService?.emergency_fee) || 25) : 0;
+  // Pricing calculations (BDT)
+  const basePrice = selectedService ? Number(selectedService.base_price) : 6000;
+  const laborCharge = selectedService ? Number(selectedService.labor_charge || 3600) : 3600;
+  const emergencyFee = formData.is_emergency ? (Number(selectedService?.emergency_fee) || 3000) : 0;
   const totalEstimatedCost = basePrice + laborCharge + emergencyFee;
 
   const handleAddPhoto = () => {
@@ -210,7 +224,15 @@ export default function BookingWizard({ initialServiceId = null }) {
             </div>
 
             {loadingServices ? (
-              <div className="py-12 text-center text-navy-500">Loading service catalog...</div>
+              <WizardServiceSkeletonGrid count={6} />
+            ) : servicesError ? (
+              <div className="py-10 px-6 text-center bg-rose-50/60 border border-rose-200 rounded-2xl text-rose-800 text-sm">
+                {servicesError}
+              </div>
+            ) : services.length === 0 ? (
+              <div className="py-10 px-6 text-center bg-navy-50 border border-navy-100 rounded-2xl text-navy-600 text-sm">
+                No active services are currently available.
+              </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {services.map((svc) => (
@@ -238,7 +260,7 @@ export default function BookingWizard({ initialServiceId = null }) {
                         <span className="text-xs font-bold text-primary-600 uppercase tracking-wider">
                           {svc.category}
                         </span>
-                        <span className="text-sm font-bold text-navy-900">${svc.base_price}</span>
+                        <span className="text-sm font-bold text-navy-900">{formatBDT(svc.base_price)}</span>
                       </div>
                       <h4 className="font-bold text-navy-900 text-sm mt-0.5">{svc.name}</h4>
                       <p className="text-xs text-navy-500 line-clamp-2 mt-1">{svc.short_description}</p>
@@ -355,7 +377,7 @@ export default function BookingWizard({ initialServiceId = null }) {
                     <Zap className="w-5 h-5 fill-current" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-navy-900 text-sm">Emergency Immediate Dispatch (+${selectedService?.emergency_fee || 25})</h4>
+                    <h4 className="font-bold text-navy-900 text-sm">Emergency Immediate Dispatch (+{formatBDT(selectedService?.emergency_fee || 3000)})</h4>
                     <p className="text-xs text-navy-500">
                       Request on-duty emergency technician dispatch within 45–60 minutes.
                     </p>
@@ -534,21 +556,21 @@ export default function BookingWizard({ initialServiceId = null }) {
                 <div className="space-y-2 text-xs text-navy-600">
                   <div className="flex justify-between">
                     <span>Base Inspection & Diagnosis Fee</span>
-                    <span className="font-bold text-navy-900">${basePrice.toFixed(2)}</span>
+                    <span className="font-bold text-navy-900">{formatBDT(basePrice)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Standard Labor Charge ({selectedService?.estimated_duration || '1-2 hrs'})</span>
-                    <span className="font-bold text-navy-900">${laborCharge.toFixed(2)}</span>
+                    <span className="font-bold text-navy-900">{formatBDT(laborCharge)}</span>
                   </div>
                   {formData.is_emergency && (
                     <div className="flex justify-between text-amber-700">
                       <span>Emergency Immediate Dispatch Surcharge</span>
-                      <span className="font-bold">+${emergencyFee.toFixed(2)}</span>
+                      <span className="font-bold">+{formatBDT(emergencyFee)}</span>
                     </div>
                   )}
                   <div className="pt-2 border-t border-navy-100 flex justify-between text-sm font-black text-navy-900">
                     <span>Estimated Total</span>
-                    <span className="text-primary-600 text-base">${totalEstimatedCost.toFixed(2)}</span>
+                    <span className="text-primary-600 text-base">{formatBDT(totalEstimatedCost)}</span>
                   </div>
                 </div>
 

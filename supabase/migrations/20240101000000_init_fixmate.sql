@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS public.services (
     category TEXT NOT NULL,
     short_description TEXT NOT NULL,
     full_description TEXT,
-    base_price NUMERIC(10, 2) NOT NULL DEFAULT 50.00,
+    base_price NUMERIC(10, 2) NOT NULL DEFAULT 6000.00,
     estimated_duration TEXT NOT NULL DEFAULT '1 - 2 hours',
     icon TEXT DEFAULT 'Wrench',
     image_url TEXT,
@@ -86,10 +86,10 @@ CREATE TABLE IF NOT EXISTS public.pricing (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     service_id UUID NOT NULL REFERENCES public.services(id) ON DELETE CASCADE,
     base_price NUMERIC(10, 2) NOT NULL,
-    labor_charge NUMERIC(10, 2) NOT NULL DEFAULT 30.00,
-    emergency_fee NUMERIC(10, 2) NOT NULL DEFAULT 25.00,
+    labor_charge NUMERIC(10, 2) NOT NULL DEFAULT 3600.00,
+    emergency_fee NUMERIC(10, 2) NOT NULL DEFAULT 3000.00,
     additional_fee_rate NUMERIC(10, 2) NOT NULL DEFAULT 0.00,
-    currency TEXT NOT NULL DEFAULT 'USD',
+    currency TEXT NOT NULL DEFAULT 'BDT',
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 

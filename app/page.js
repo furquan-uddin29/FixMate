@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/common/Navbar';
 import Footer from '@/components/common/Footer';
+import { formatBDT } from '@/lib/utils/currency';
 import {
   Wrench,
   Search,
@@ -244,7 +245,7 @@ export default function HomePage() {
                   <div className="pt-4 border-t border-navy-100 flex items-center justify-between">
                     <div>
                       <span className="text-[11px] text-navy-400 block">Starting from</span>
-                      <span className="text-xl font-black text-navy-900">${svc.base_price}</span>
+                      <span className="text-xl font-black text-navy-900">{formatBDT(svc.base_price)}</span>
                     </div>
 
                     <Link

@@ -26,7 +26,7 @@ export default function Navbar() {
   const navLinks = [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services' },
-    { label: 'How It Works', href: '/#how-it-works' },
+    { label: 'How It Works', href: '/how-it-works' },
     { label: 'About Us', href: '/about' },
     { label: 'Contact', href: '/contact' },
   ];
@@ -143,16 +143,23 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-navy-100 bg-white px-4 pt-3 pb-6 space-y-3 animate-fadeIn">
-          {navLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block px-3 py-2 text-base font-semibold text-navy-700 hover:text-primary-600 hover:bg-navy-50 rounded-lg"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = pathname === link.href;
+            return (
+              <Link
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`block px-3 py-2 text-base font-semibold rounded-lg transition-colors ${
+                  isActive
+                    ? 'text-primary-600 bg-primary-50'
+                    : 'text-navy-700 hover:text-primary-600 hover:bg-navy-50'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <div className="pt-3 border-t border-navy-100 space-y-2">
             {isAuthenticated ? (
               <>

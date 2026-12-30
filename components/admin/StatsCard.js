@@ -38,8 +38,8 @@ export default function StatsCard({ title, value, subtitle, icon: Icon, color = 
           </div>
         )}
       </div>
-      <div className="mt-3">
-        <span className="text-2xl sm:text-3xl font-black text-navy-900 tracking-tight">
+      <div className="mt-3 min-w-0">
+        <span className="block text-xl sm:text-2xl font-black text-navy-900 tracking-tight break-words">
           {value}
         </span>
         {subtitle && (

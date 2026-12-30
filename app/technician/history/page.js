@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { History, Award, Calendar, MapPin, Printer, ShieldCheck } from 'lucide-react';
 import StatusBadge from '@/components/common/StatusBadge';
+import { formatBDT } from '@/lib/utils/currency';
 
 export default function TechnicianHistoryPage() {
   const [completedJobs, setCompletedJobs] = useState([]);
@@ -60,7 +61,7 @@ export default function TechnicianHistoryPage() {
                 <div className="text-right">
                   <span className="text-[10px] text-navy-400 block">Total Payout</span>
                   <span className="text-base font-black text-emerald-600">
-                    ${(job.final_cost || job.estimated_cost || 135).toFixed(2)}
+                    {formatBDT(job.final_cost || job.estimated_cost || 16200)}
                   </span>
                 </div>
               </div>
