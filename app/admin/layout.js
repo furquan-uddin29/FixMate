@@ -72,7 +72,7 @@ export default function AdminLayout({ children }) {
               className="w-11 h-11 rounded-xl object-cover border-2 border-primary-500 shadow-sm"
             />
             <div className="flex-1 min-w-0">
-              <h4 className="font-bold text-white text-sm truncate">{user?.full_name || 'Alexander Sterling'}</h4>
+              <h4 className="font-bold text-white text-sm truncate">{user?.full_name || 'Rafiqul Alam'}</h4>
               <p className="text-[11px] text-navy-400 truncate">{user?.email || 'admin@fixmate.test'}</p>
               <span className="inline-block mt-0.5 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded bg-primary-900/80 text-primary-300 border border-primary-700/50">
                 Super Administrator

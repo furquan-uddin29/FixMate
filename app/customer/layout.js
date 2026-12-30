@@ -64,7 +64,7 @@ export default function CustomerLayout({ children }) {
               className="w-11 h-11 rounded-xl object-cover border-2 border-white shadow-sm"
             />
             <div className="flex-1 min-w-0">
-              <h4 className="font-bold text-navy-900 text-sm truncate">{user?.full_name || 'Sarah Jenkins'}</h4>
+              <h4 className="font-bold text-navy-900 text-sm truncate">{user?.full_name || 'Nusrat Jahan'}</h4>
               <p className="text-[11px] text-navy-400 truncate">{user?.email || 'sarah.jenkins@example.com'}</p>
               <span className="inline-block mt-0.5 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800">
                 Verified Member

@@ -151,11 +151,11 @@ export default function HomePage() {
                     <div className="flex items-center gap-3 pt-2">
                       <img
                         src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=256&q=80"
-                        alt="David Miller"
+                        alt="Tanvir Ahmed"
                         className="w-12 h-12 rounded-xl object-cover border"
                       />
                       <div>
-                        <h4 className="font-bold text-navy-900 text-sm">David Miller</h4>
+                        <h4 className="font-bold text-navy-900 text-sm">Tanvir Ahmed</h4>
                         <p className="text-xs text-navy-500">Master Plumber • 8 yrs exp</p>
                         <div className="flex items-center gap-1 text-amber-500 text-xs font-bold mt-0.5">
                           <Star className="w-3.5 h-3.5 fill-current" />

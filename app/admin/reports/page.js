@@ -34,10 +34,10 @@ export default function AdminReportsPage() {
       { metric: 'Customer Repeat Booking Rate', value: '42%' },
     ],
     performance: [
-      { metric: 'David Miller (Plumbing)', value: '142 Jobs • 4.95 Rating' },
-      { metric: 'Marcus Vance (Electrical)', value: '198 Jobs • 4.88 Rating' },
-      { metric: 'Elena Rostova (AC Repair)', value: '95 Jobs • 4.92 Rating' },
-      { metric: 'Carlos Mendez (Carpentry)', value: '165 Jobs • 4.98 Rating' },
+      { metric: 'Tanvir Ahmed (Plumbing)', value: '142 Jobs • 4.95 Rating' },
+      { metric: 'Mehedi Hasan (Electrical)', value: '198 Jobs • 4.88 Rating' },
+      { metric: 'Farzana Akter (AC Repair)', value: '95 Jobs • 4.92 Rating' },
+      { metric: 'Kamrul Hasan (Carpentry)', value: '165 Jobs • 4.98 Rating' },
       { metric: 'Average Technician Response Time', value: '14 Minutes' },
     ],
     complaints: [

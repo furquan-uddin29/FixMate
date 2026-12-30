@@ -6,7 +6,7 @@ import { User, Phone, Mail, MapPin, CheckCircle2, Shield } from 'lucide-react';
 
 export default function CustomerProfilePage() {
   const { user } = useAuth();
-  const [fullName, setFullName] = useState(user?.full_name || 'Sarah Jenkins');
+  const [fullName, setFullName] = useState(user?.full_name || 'Nusrat Jahan');
   const [phone, setPhone] = useState(user?.phone || '+1 (555) 111-2233');
   const [address, setAddress] = useState(user?.address || '742 Evergreen Terrace, Apt 4B');
   const [city, setCity] = useState(user?.city || 'Downtown Metro');

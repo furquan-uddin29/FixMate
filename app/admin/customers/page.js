@@ -6,11 +6,11 @@ import { formatBDT } from '@/lib/utils/currency';
 
 export default function AdminCustomersPage() {
   const sampleCustomers = [
-    { id: 'usr-customer-01', name: 'Sarah Jenkins', email: 'sarah.jenkins@example.com', phone: '+1 (555) 111-2233', city: 'Downtown Metro', totalBookings: 2, spent: 27480, joined: 'Nov 2024' },
-    { id: 'usr-customer-02', name: 'Arthur Pendelton', email: 'arthur.p@example.com', phone: '+1 (555) 222-3344', city: 'Westwood Valley', totalBookings: 1, spent: 13080, joined: 'Nov 2024' },
-    { id: 'usr-customer-03', name: 'Emily Watson', email: 'emily.w@example.com', phone: '+1 (555) 333-4455', city: 'North Hills', totalBookings: 1, spent: 9600, joined: 'Nov 2024' },
-    { id: 'usr-customer-04', name: 'Michael Chang', email: 'michael.c@example.com', phone: '+1 (555) 444-5566', city: 'Downtown Metro', totalBookings: 1, spent: 13800, joined: 'Nov 2024' },
-    { id: 'usr-customer-05', name: 'Jonathan Rivera', email: 'j.rivera@example.com', phone: '+1 (555) 555-6677', city: 'East End', totalBookings: 4, spent: 50400, joined: 'Oct 2024' },
+    { id: 'usr-customer-01', name: 'Nusrat Jahan', email: 'sarah.jenkins@example.com', phone: '+1 (555) 111-2233', city: 'Downtown Metro', totalBookings: 2, spent: 27480, joined: 'Nov 2024' },
+    { id: 'usr-customer-02', name: 'Mahmudul Hasan', email: 'arthur.p@example.com', phone: '+1 (555) 222-3344', city: 'Westwood Valley', totalBookings: 1, spent: 13080, joined: 'Nov 2024' },
+    { id: 'usr-customer-03', name: 'Tasnim Chowdhury', email: 'emily.w@example.com', phone: '+1 (555) 333-4455', city: 'North Hills', totalBookings: 1, spent: 9600, joined: 'Nov 2024' },
+    { id: 'usr-customer-04', name: 'Arifur Rahman', email: 'michael.c@example.com', phone: '+1 (555) 444-5566', city: 'Downtown Metro', totalBookings: 1, spent: 13800, joined: 'Nov 2024' },
+    { id: 'usr-customer-05', name: 'Sadia Rahman', email: 'j.rivera@example.com', phone: '+1 (555) 555-6677', city: 'East End', totalBookings: 4, spent: 50400, joined: 'Oct 2024' },
   ];
 
   return (

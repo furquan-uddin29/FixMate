@@ -65,7 +65,7 @@ export default function TechnicianOverviewPage() {
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Welcome back, {user?.full_name || 'David'}!
+            Welcome back, {user?.full_name || 'Tanvir Ahmed'}!
           </h1>
           <p className="text-xs sm:text-sm text-navy-300 mt-1 max-w-xl">
             You have <strong className="text-amber-400">{pendingRequests} unassigned job requests</strong> available in your primary category.

@@ -20,7 +20,7 @@ export default function TechnicianProfilePage() {
   const [saved, setSaved] = useState(false);
 
   const [formData, setFormData] = useState({
-    fullName: user?.full_name || 'David Miller',
+    fullName: user?.full_name || 'Tanvir Ahmed',
     email: user?.email || 'david.miller@fixmate.test',
     phone: user?.phone || '+1 (555) 234-5678',
     serviceCategories: 'Plumbing',

@@ -57,7 +57,7 @@ export default function CustomerDashboardPage() {
             FixMate Customer Portal
           </span>
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            Welcome back, {user?.full_name?.split(' ')[0] || 'Sarah'}!
+            Welcome back, {user?.full_name?.split(' ')[0] || 'Nusrat'}!
           </h1>
           <p className="text-xs sm:text-sm text-navy-300 mt-1 max-w-xl">
             Track active repair jobs, book verified local technicians, and inspect warranties and digital receipts.

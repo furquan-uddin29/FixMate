@@ -443,7 +443,7 @@ export default function BookingWizard({ initialServiceId = null }) {
                   type="text"
                   value={formData.customer_name}
                   onChange={(e) => setFormData({ ...formData, customer_name: e.target.value })}
-                  placeholder="e.g. Sarah Jenkins"
+                  placeholder="e.g. Nusrat Jahan"
                   className="w-full px-4 py-2.5 rounded-xl border border-navy-200 text-sm text-navy-900"
                 />
               </div>

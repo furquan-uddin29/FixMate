@@ -64,7 +64,7 @@ export default function TechnicianLayout({ children }) {
               className="w-11 h-11 rounded-xl object-cover border-2 border-amber-400 shadow-sm"
             />
             <div className="flex-1 min-w-0">
-              <h4 className="font-bold text-white text-sm truncate">{user?.full_name || 'David Miller'}</h4>
+              <h4 className="font-bold text-white text-sm truncate">{user?.full_name || 'Tanvir Ahmed'}</h4>
               <p className="text-[11px] text-navy-400 truncate">Plumbing & Master Pipe Repair</p>
               <div className="flex items-center gap-1.5 mt-1">
                 <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded bg-emerald-900/80 text-emerald-300 border border-emerald-700/50 flex items-center gap-0.5">

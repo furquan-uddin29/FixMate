@@ -138,7 +138,7 @@ export default function CustomerComplaintsPage() {
         <ComplaintModal
           isOpen={showModal}
           onClose={() => setShowModal(false)}
-          booking={selectedBooking || { id: 'bk-1001', booking_code: 'FXM-2024-1001', customer_id: 'usr-customer-01', customer_name: 'Sarah Jenkins' }}
+          booking={selectedBooking || { id: 'bk-1001', booking_code: 'FXM-2024-1001', customer_id: 'usr-customer-01', customer_name: 'Nusrat Jahan' }}
           onComplaintSubmitted={() => {
             loadData();
           }}
